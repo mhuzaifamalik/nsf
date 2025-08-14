@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>dashboard-Gulamanehlebait</title>
+    <meta charset="UTF-8" />
+    <meta name="keywords" content="HTML, CSS, JavaScript" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/images/fav.png" type="image/x-icon" />
+
+    <%- include('./includes/css-links') %>
+  </head>
+
+  <body>
+    <main>
+      <div class="dashboard-wrapper">
+        <%- include('./includes/sidebar') %>
+        <div class="dashboard-content">
+          <div class="dashboard-card">
+            <h5 class="theme-h5">Banner Content</h5>
+            <form action="/api/content/home/banner/update" method="POST">
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= bannerContent.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <input
+                            name="second"
+                            type="text"
+                            value="<%= bannerContent.second %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="third"
+                            type="text"
+                            value="<%= bannerContent.third %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="forth"
+                            type="text"
+                            value="<%= bannerContent.forth %>"
+                          />
+                        </div>
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="dashboard-card">
+            <h5 class="theme-h5">History content</h5>
+            <form action="/api/content/home/history/update" method="POST">
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= historyBanner.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <textarea name="second"><%= historyBanner.second %></textarea>
+                        </div>
+
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="dashboard-card">
+            <h5 class="theme-h5">About-History</h5>
+            <div class="row g-4">
+              <% abouthistory.forEach((item) => { %>
+              <div class="col-3">
+                <form action="/api/content/home/about/update" method="POST">
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <input
+                          name="id"
+                          type="hidden"
+                          value="<%= item._id %>"
+                        />
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= item.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <input
+                            name="second"
+                            type="text"
+                            value="<%= item.second %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="third"
+                            type="text"
+                            value="<%= item.third %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <textarea name="forth" ><%= item.forth %></textarea>
+                        </div>
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <h5 class="theme-h5">Jumma timing</h5>
+            <form action="/api/content/home/jummacontent/update" method="POST">
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= jummahistory.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <input
+                            name="second"
+                            type="text"
+                            value="<%= jummahistory.second %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="third"
+                            type="text"
+                            value="<%= jummahistory.third %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="forth"
+                            type="text"
+                            value="<%= jummahistory.forth %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="five"
+                            type="text"
+                            value="<%= jummahistory.five %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="six"
+                            type="text"
+                            value="<%= jummahistory.six %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="seven"
+                            type="text"
+                            value="<%= jummahistory.seven %>"
+                          />
+                        </div>
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="dashboard-card">
+            <h5 class="theme-h5">Thursday & jummah</h5>
+            <form
+              action="/api/content/home/thursdayjummah/update"
+              method="POST"
+            >
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= thursdayjummahinfo.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <input
+                            name="second"
+                            type="text"
+                            value="<%= thursdayjummahinfo.second %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="third"
+                            type="text"
+                            value="<%= thursdayjummahinfo.third %>"
+                          />
+                        </div>
+
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="dashboard-card">
+            <h5 class="theme-h5">Bank Detail</h5>
+            <div class="row g-4">
+              <% bankDetails.forEach((item) => { %>
+              <div class="col-4">
+                <form
+                  action="/api/content/home/bankdetail/update"
+                  method="POST"
+                >
+                  <div class="card-inner">
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <input
+                          name="id"
+                          type="hidden"
+                          value="<%= item._id %>"
+                        />
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">banner content</h6> -->
+                          <input
+                            name="first"
+                            type="text"
+                            value="<%= item.first %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">Welcome Content</h6> -->
+                          <input
+                            name="second"
+                            type="text"
+                            value="<%= item.second %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="third"
+                            type="text"
+                            value="<%= item.third %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="forth"
+                            type="text"
+                            value="<%= item.forth %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="fifth"
+                            type="text"
+                            value="<%= item.fifth %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="sixth"
+                            type="text"
+                            value="<%= item.sixth %>"
+                          />
+                        </div>
+                        <div class="input-field">
+                          <!-- <h6 class="card-inner-h6">History content</h6> -->
+                          <input
+                            name="seventh"
+                            type="text"
+                            value="<%= item.seventh %>"
+                          />
+                        </div>
+
+                        <button type="submit" class="theme-btn mt-3 ms-auto">
+                          submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+          <div class="main-container">
+            <div class="row g-4">
+              <% MadrasahTimings.forEach((timing) => { %>
+              <div class="col-12">
+                <form action="/api/content/home/mardsa/update" method="POST">
+                  <input type="hidden" name="id" value="<%= timing._id %>">
+                  <div class="row row-cols-5 g-4">
+                    <div class="col">
+                      <input name="title" type="text" value="<%= timing.title %>" />
+                    </div>
+                    <div class="col">
+                      <input name="schedule" type="text" value="<%= timing.schedule %>" />
+                    </div>
+                    <div class="col">
+                      <input name="starttime" type="time" value="<%= timing.starttime %>" />
+                    </div>
+                    <div class="col">
+                      <input name="endtime" type="time" value="<%= timing.endtime %>" />
+                    </div>
+                    <div class="col">
+                      <button type="submit" class="theme-btn ms-auto">
+                        sumbit
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <%- include('./includes/footer') %>
+    <%- include('./includes/script-links') %>
+  </body>
+</html>

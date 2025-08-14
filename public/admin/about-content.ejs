@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title> dashboard-Gulamanehlebait </title>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/images/fav.png" type="image/x-icon">
+
+  <%- include('./includes/css-links') %>
+</head>
+
+<body>
+  <main>
+    <div class="dashboard-wrapper">
+      <%- include('./includes/sidebar') %>
+      <div class="dashboard-content">
+        <div class="dashboard-card">
+          <h5 class="theme-h5">Add Door Operators</h5>
+          <form class="door-operator-upload-form">
+            <div class="row g-4">
+              <div class="col-xl-6 col-12">
+                <div class="card-inner">
+                  <div class="row g-4">
+                    <div class="col-12">
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Door Operator Name</h6>
+                        <input name="dooroperatortitle" type="text">
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Features Title</h6>
+                        <input name="featurestitle" type="text">
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Features Description</h6>
+                        <textarea name="featuresdescription" data-type="desc"></textarea>
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Availablity Title</h6>
+                        <input name="availablitytitle" type="text">
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Available Series (Use Seperator ",")</h6>
+                        <input name="availablityseries" data-type="array" type="text">
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Availablity Description</h6>
+                        <textarea name="availablitydescription" data-type="desc"></textarea>
+                      </div>
+                      <div class="input-field">
+                        <h6 class="card-inner-h6">Category</h6>
+                        <select name="category" multiple>
+                          <option value="Self-Storage Door Operators">Self-Storage Door
+                            Operators</option>
+                          <option value="Commercial Door Operators">Commercial Door Operators
+                          </option>
+                          <option value="Rolling Steel Door Operators">Rolling Steel Door
+                            Operators</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-6 col-12">
+                <div class="card-inner">
+                  <h6 class="card-inner-h6">Add Image</h6>
+                  <div class="img-upload-wrapper">
+                    <input type="hidden" name="thumbnail">
+                    <input type="file" class="thumbnail-upload" id="door-operator-image" accept="image/*">
+                    <label for="door-operator-image">
+                      <img class="thumbnail-placeholder" src="/dashboard/images/img-thumbnail-icon.png" alt="">
+                      <p class="theme-p"><span><i class="fa-solid fa-arrow-up-from-bracket"></i></span> Drop your
+                        files here, or <span>Browse</span></p>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="theme-btn mt-3 ms-auto">Add Door Operator</button>
+              </div>
+            </div>
+          </form>
+        </div>
+       
+      </div>
+    </div>
+  </main>
+  <%- include('./includes/footer') %>
+  <%- include('./includes/script-links') %>
+
+</body>
+
+</html>

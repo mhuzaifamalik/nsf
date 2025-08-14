@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title> Dashboard </title>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/usdoorsdev/images/fav.png" type="image/x-icon">
+  <%- include('./includes/css-links') %>
+</head>
+
+<body>
+  <main>
+    <div class="dashboard-wrapper">
+      <%- include('./includes/sidebar') %>
+      <div class="dashboard-content align-items-center d-flex flex-column justify-content-center">
+        <div class="row justify-content-center w-100">
+          <div class="col-lg-9 col-12 text-center">
+            <img class="img-fluid mb-4" style="max-width: 500px;" src="/admin/images/logo.png" alt="">
+            <!-- <h2 class="theme-h1 mt-3">Minoas Rentals</h2> -->
+            <h1 class="theme-h1">Gulaman-e-Ahlebait</h1>
+            <p class="card-item-h6">Welcome to your CMS dashboard, your central hub for managing content effortlessly.
+              Create, edit, and organize content with ease, ensuring a seamless online experience for your audience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#detail-lead-modal">
+    Launch demo modal
+  </button> -->
+  <%- include('./includes/footer') %>
+  <%- include('./includes/script-links') %>
+</body>
+
+</html>

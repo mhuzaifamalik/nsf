@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title> Ramdhan-kareem 1440 </title>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%- include('./partials/cssLinks') %>
+</head>
+
+<body>
+  <%- include('./partials/header') %>
+
+    <main>
+      <section class="about-banner">
+        <div class="container">
+          <div class="row">
+            <div class="down">
+
+              <img class="img-fluid" src="./images/star-icon.png" alt="">
+
+              <h2>
+                RAMADHAN KAREEM 1440 AH
+              </h2>
+
+              <p>Alhamdulillah, Gulaman e Ahlebait Leicester presents daily programs during the blessed
+                month of Ramadhan Mubaarak.
+
+                Between Asar Salah and Maghrib Salah.
+
+                Exclusive lectures by Syed Sultan Shah Kazmi Sahib over the blessed life of Nabi Kareem
+                صَلَّى الله عَلَيْهِ وَآلِهِ وَسَلَّمْ and different doctrines and aspects of Islam.</p>
+
+              <!--<span><a href="/">Home</a><a href="/mediayoutube">/Youtube Media</a></span>-->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="row">
+            <div class="customize">
+              <h3>
+                اَللّٰهُمَّ صَلِّ عَلٰی سَيِّدِنَا مُحَمَّدٍ وَّعَلٰی اٰلِ سَيِّدِنَا مُحَمَّدٍ وَ بَا
+                رِکْ وَسَلِّمْ
+              </h3>
+            </div>
+            <div class="tune">
+              <h2>Stay Tune</h2>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="youtube-videos">
+        <div class="container">
+          <div class="row g-5">
+            <h2 class="card-heads">Our Videos</h2>
+            <div id="video-list" class="row g-5 justify-content-center"></div>
+          </div>
+        </div>
+      </section>
+
+       <%- include('./partials/footer') %>
+            <%- include('./partials/sideMenu') %>
+                <%- include('./partials/scriptLinks') %>
+</body>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async function () {
+    const videoList = document.getElementById('video-list');
+    try {
+      const res = await fetch('/api/youtube/page/ramadhan-kareem-1440');
+      const videos = await res.json();
+      if (!Array.isArray(videos) || videos.length === 0) {
+        videoList.innerHTML = '<p class="text-center">No videos available.</p>';
+        return;
+      }
+      let rowDiv = null;
+      videos.forEach((video, idx) => {
+        if (idx % 3 === 0) {
+          rowDiv = document.createElement('div');
+          rowDiv.className = 'row g-5 justify-content-center';
+          videoList.appendChild(rowDiv);
+        }
+        const col = document.createElement('div');
+        col.className = 'col-md-4 col-12';
+        let videoLink = video.linkUrl ? video.linkUrl.trim().replace(/^\/*/, '') : '';
+        if (videoLink) {
+          if (!/^https?:\/\//i.test(videoLink)) {
+            videoLink = 'https://' + videoLink;
+          }
+        }
+        col.innerHTML = `
+        <div class="card h-100 shadow-sm">
+          <img src="${video.imageUrl || '/images/youtube.jpg'}" class="card-img-top" alt="${video.title || ''}">
+          <div class="card-body">
+            <h5 class="card-title">${video.title || ''}</h5>
+            <p class="card-text">${video.description || ''}</p>
+            <a href="${videoLink}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Watch Video</a>
+          </div>
+        </div>
+      `;
+        rowDiv.appendChild(col);
+      });
+    } catch (err) {
+      videoList.innerHTML = '<p class="text-danger">Failed to load videos.</p>';
+    }
+  });
+</script>
+</body>
+
+</html>

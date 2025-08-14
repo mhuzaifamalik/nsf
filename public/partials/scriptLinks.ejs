@@ -1,0 +1,78 @@
+<script src="js/jquery-3.6.3.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/aos.js"></script>
+<script src="js/fancybox.min.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/jquery-ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script src="js/custom.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init(); // Initialize AOS (optional)
+</script>
+
+<script>
+    const monthsArray = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+    ];
+    const extractTime = (dt) => {
+        const date = new Date(dt)
+        const hours = date.getHours();
+        const minutes = date.getMinutes();
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const hours12 = hours % 12 || 12;
+        const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
+        const timeString = `${hours12}:${formattedMinutes} ${period}`;
+        return timeString
+    }
+    const fetchPrayerTimes = async () => {
+        try {
+            const today = new Date(Date.now())
+            // today.setDate(16)
+            // today.setMonth(3)
+            const prayerReq = await fetch('/api/prayertime/fetchperday', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ date: today })
+            })
+            const prayerJson = await prayerReq.json()
+            const { fajr, zohr, asr, maghrib, esha, date, sunRise, sehriEnd, zawwal } = prayerJson.prayerTime
+            console.log('prayer times', prayerJson)
+            const dateObj = new Date(date)
+            const formatedDate = `${dateObj.getDate()}, ${monthsArray[dateObj.getMonth()]}, ${dateObj.getFullYear()}`
+            $(".fajr-jamat").html(extractTime(fajr.jamaat))
+            $(".fajr-beginning").html(extractTime(fajr.begining))
+            $(".zohr-jamat").html(extractTime(zohr.jamaat))
+            $(".zohr-beginning").html(extractTime(zohr.begining))
+            $(".asr-jamat").html(extractTime(asr.jamaat))
+            $(".asr-beginning").html(extractTime(asr.begining))
+            $(".maghrib-jamat").html(extractTime(maghrib.jamaat))
+            $(".maghrib-beginning").html(extractTime(maghrib.begining))
+            $(".esha-jamat").html(extractTime(esha.jamaat))
+            $(".esha-beginning").html(extractTime(esha.begining))
+            $(".sun-rise").html(extractTime(sunRise))
+            $(".today-date").html(formatedDate)
+        } catch (error) {
+
+        }
+        setInterval(() => {
+            const now = new Date();
+            const currentTime = new Date(Date.now())
+            $(".current-time").html(extractTime(currentTime))
+        }, 1000);
+    }
+    fetchPrayerTimes()
+</script>

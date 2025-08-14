@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Rabi-Un-Noor 1442 </title>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('./partials/cssLinks') %>
+</head>
+
+<body>
+    <%- include('./partials/header') %>
+
+        <main>
+            <section class="about-banner">
+                <div class="container">
+                    <div class="row">
+                        <div class="down">
+
+                            <img class="img-fluid" src="./images/star-icon.png" alt="">
+
+                            <h2>
+                                Milad-un-Nabi 1442 AH
+                            </h2>
+
+                            <p>May Almighty Allah grant us and our upcoming generations the bounties of this blessed
+                                month ! Aameen Ya RUBB e MUSTAFA صَلَّى اللهُ تَعَالىٰ عَلَيْهِ وَآلِهِ وَاَصْحَابِهِ
+                                وَسَلَّمْ
+
+                                These Mahafil were organised by Gulaman e Ahlebait Leicester during COVID (online).</p>
+
+                            <!--<span><a href="/">Home</a><a href="/mediayoutube">/Youtube Media</a></span>-->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="customize">
+                            <h3>
+                                اَللّٰهُمَّ صَلِّ عَلٰی سَيِّدِنَا مُحَمَّدٍ وَّعَلٰی اٰلِ سَيِّدِنَا مُحَمَّدٍ وَ بَا
+                                رِکْ وَسَلِّمْ
+                            </h3>
+                        </div>
+                        <div class="tune">
+                            <h2>Stay Tune</h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="four-meter">
+                <div class="container">
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6 col-12">
+                            <div class="driven">
+                                <p>Alhamdulillah, Gulaman e Ahlebait Leicester is blessed to commemorate all the Special
+                                    Days of the Islamic Calendar with Respect.</p>
+
+                                <p>To stay in touch join our official broadcast list by dropping a message to +44 7775
+                                    503770.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <div class="white">
+                                <a href="https://www.youtube.com/@GulamaneAhlebaitLeicester"><img class="img-fluid"
+                                        src="images/youtube.jpg" alt=""></a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-12 p-5">
+                            <a href="images/1442.jpg" class="img-fluid" data-fancybox="" data-type="image">
+                                <img class="img-fluid" src="images/1442.jpg" alt="">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+          <section class="youtube-videos">
+                <div class="container">
+                    <div class="row g-5">
+                        <h2 class="card-heads">Our Videos</h2>
+                        <div id="video-list" class="row g-5 justify-content-center"></div>
+                    </div>
+                </div>
+                <script>
+                document.addEventListener('DOMContentLoaded', async function() {
+                  const videoList = document.getElementById('video-list');
+                  try {
+                    const res = await fetch('/api/youtube/page/rabi-un-noor-1442');
+                    const videos = await res.json();
+                    if (!Array.isArray(videos) || videos.length === 0) {
+                      videoList.innerHTML = '<p class="text-center">No videos available.</p>';
+                      return;
+                    }
+                    let rowDiv = null;
+                    videos.forEach((video, idx) => {
+                      if (idx % 3 === 0) {
+                        rowDiv = document.createElement('div');
+                        rowDiv.className = 'row g-5 justify-content-center';
+                        videoList.appendChild(rowDiv);
+                      }
+                      const col = document.createElement('div');
+                      col.className = 'col-md-4 col-12';
+                      // Ensure the link is absolute and not relative to localhost
+                      let videoLink = video.linkUrl ? video.linkUrl.trim().replace(/^\/*/, '') : '';
+                      if (videoLink) {
+                        if (!/^https?:\/\//i.test(videoLink)) {
+                          videoLink = 'https://' + videoLink;
+                        }
+                      }
+                      col.innerHTML = `
+                        <div class="card h-100 shadow-sm">
+                          <img src="${video.imageUrl || '/images/youtube.jpg'}" class="card-img-top" alt="${video.title || ''}">
+                          <div class="card-body">
+                            <h5 class="card-title">${video.title || ''}</h5>
+                            <p class="card-text">${video.description || ''}</p>
+                            <a href="${videoLink}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Watch Video</a>
+                          </div>
+                        </div>
+                      `;
+                      rowDiv.appendChild(col);
+                    });
+                  } catch (err) {
+                    videoList.innerHTML = '<p class="text-danger">Failed to load videos.</p>';
+                  }
+                });
+                </script>
+            </section>
+        </main>
+
+
+        <%- include('./partials/footer') %>
+            <%- include('./partials/sideMenu') %>
+                <%- include('./partials/scriptLinks') %>
+</body>
+
+</html>

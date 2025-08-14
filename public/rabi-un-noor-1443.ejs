@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Rabi-Un-Noor 1443 </title>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('./partials/cssLinks') %>
+</head>
+
+<body>
+    <%- include('./partials/header') %>
+
+        <main>
+            <section class="about-banner">
+                <div class="container">
+                    <div class="row">
+                        <div class="down">
+
+                            <img class="img-fluid" src="./images/star-icon.png" alt="">
+
+                            <h2>
+                                Milad-un-Nabi 1443 AH
+                            </h2>
+
+                            <p>May Almighty Allah grant us and our upcoming generations the bounties of this blessed
+                                month ! Aameen Ya RUBB e MUSTAFA صَلَّى اللهُ تَعَالىٰ عَلَيْهِ وَآلِهِ وَاَصْحَابِهِ
+                                وَسَلَّمْ</p>
+
+                            <!--<span><a href="/">Home</a><a href="/mediayoutube">/Youtube Media</a></span>-->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="row">
+                        <div class="customize">
+                            <h3>
+                                اَللّٰهُمَّ صَلِّ عَلٰی سَيِّدِنَا مُحَمَّدٍ وَّعَلٰی اٰلِ سَيِّدِنَا مُحَمَّدٍ وَ بَا
+                                رِکْ وَسَلِّمْ
+                            </h3>
+                        </div>
+                        <div class="tune">
+                            <h2>Stay Tune</h2>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="four-meter">
+                <div class="container">
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6 col-12">
+                            <div class="driven">
+                                <p>Alhamdulillah, Gulaman e Ahlebait Leicester is blessed to commemorate all the Special
+                                    Days of the Islamic Calendar with Respect.</p>
+
+                                <p>To stay in touch join our official broadcast list by dropping a message to +44 7775
+                                    503770.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <div class="white">
+                                <a href="https://www.youtube.com/@GulamaneAhlebaitLeicester"><img class="img-fluid"
+                                        src="images/youtube.jpg" alt=""></a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-12 p-5">
+                            <a href="images/1443.jpg" class="img-fluid" data-fancybox="" data-type="image">
+                                <img class="img-fluid" src="images/1443.jpg" alt="">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="youtube-videos">
+                <div class="container">
+                    <div class="row g-5 justify-content-center">
+                        <h2 class="card-heads">Our Videos</h2>
+                        <div id="video-list"></div>
+                    </div>
+                </div>
+
+                    
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+
+        <%- include('./partials/footer') %>
+        <%- include('./partials/sideMenu') %>
+        <%- include('./partials/scriptLinks') %>
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    try {
+        const res = await fetch('/api/youtube/page/rabi-un-noor-1443');
+        const videos = await res.json();
+        const videoList = document.getElementById('video-list');
+        videoList.innerHTML = '';
+        if (Array.isArray(videos) && videos.length > 0) {
+            let rowDiv;
+            videos.forEach((video, idx) => {
+                if (idx % 3 === 0) {
+                    rowDiv = document.createElement('div');
+                    rowDiv.className = 'row g-5 justify-content-center';
+                    videoList.appendChild(rowDiv);
+                }
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-12 panel';
+                let videoLink = video.linkUrl ? video.linkUrl.trim().replace(/^\/*/, '') : '';
+                if (videoLink && !/^https?:\/\//i.test(videoLink)) {
+                    videoLink = 'https://' + videoLink;
+                }
+                col.innerHTML = `
+                    <div class="barkat-ramdan">
+                        <div class="card-top">
+                            <img class="img-fluid" src="/${video.imageUrl}" alt="${video.title}">
+                            <span>${video.title}<br>${video.description}</span>
+                        </div>
+                        <div class="card-footer">
+                            <hr>
+                            <a href="${videoLink}" target="_blank" style="background:#f44336;color:#fff;padding:8px 16px;border-radius:4px;display:inline-block;text-decoration:none;">Visit <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                `;
+                rowDiv.appendChild(col);
+            });
+        } else {
+            videoList.innerHTML = '<p>No related videos found.</p>';
+        }
+    } catch (err) {
+        document.getElementById('video-list').innerHTML = '<p>Error loading videos.</p>';
+    }
+});
+</script>
+</body>
+
+</html>

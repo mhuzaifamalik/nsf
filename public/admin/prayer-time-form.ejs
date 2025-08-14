@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>dashboard-Gulamanehlebait</title>
+  <meta charset="UTF-8" />
+  <meta name="keywords" content="HTML, CSS, JavaScript" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="/images/fav.png" type="image/x-icon" />
+
+  <%- include('./includes/css-links') %>
+</head>
+
+<body>
+  <main>
+    <div class="dashboard-wrapper">
+      <%- include('./includes/sidebar') %>
+      <div class="dashboard-content">
+        <div class="dashboard-card">
+          <form id="search-form" class="d-flex" role="search">
+            <div class="search-form"><input name="search" type="date" placeholder="Search here ..."><button type="submit"><i class="fa-sharp fa-light fa-magnifying-glass"></i></button></div>
+          </form>
+          <form class="prayer-time-form">
+            <input id="prayer-id" type="hidden" name="id" />
+            <div class="fajr-time mb-3">
+              <h4>Fajr</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Begining</label>
+                    <input type="time" class="form-control beginning" value="">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Ending</label>
+                    <input type="time" class="form-control ending">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Azaan</label>
+                    <input type="time" class="form-control azan">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Jamaat</label>
+                    <input type="time" class="form-control jamaat">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="zohr-time mb-3">
+              <h4>Zohr</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Begining</label>
+                    <input type="time" class="form-control beginning">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Ending</label>
+                    <input type="time" class="form-control ending">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Azaan</label>
+                    <input type="time" class="form-control azan">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Jamaat</label>
+                    <input type="time" class="form-control jamaat">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="asr-time mb-3">
+              <h4>Asr</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Begining</label>
+                    <input type="time" class="form-control beginning">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Ending</label>
+                    <input type="time" class="form-control ending">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Azaan</label>
+                    <input type="time" class="form-control azan">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Jamaat</label>
+                    <input type="time" class="form-control jamaat">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="maghrib-time mb-3">
+              <h4>Maghrib</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Begining</label>
+                    <input type="time" class="form-control beginning">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Ending</label>
+                    <input type="time" class="form-control ending">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Azaan</label>
+                    <input type="time" class="form-control azan">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Jamaat</label>
+                    <input type="time" class="form-control jamaat">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="esha-time mb-3">
+              <h4>Esha</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Begining</label>
+                    <input type="time" class="form-control beginning">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Ending</label>
+                    <input type="time" class="form-control ending">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Azaan</label>
+                    <input type="time" class="form-control azan">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Jamaat</label>
+                    <input type="time" class="form-control jamaat">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="Additional-time mb-3">
+              <h4>Additional</h4>
+              <div class="row g-4">
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control date">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Sehri End</label>
+                    <input type="time" class="form-control sehri-end">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Dawn</label>
+                    <input type="time" class="form-control dawn">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Sun Rise</label>
+                    <input type="time" class="form-control sun-rise">
+                  </div>
+                </div>
+                <div class="col-lg-3 col-12">
+                  <div class="input-field">
+                    <label class="form-label">Zawal</label>
+                    <input type="time" class="form-control zawal">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex-justify-content-end">
+              <button type="submit" class="btn btn-success">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <%- include('./includes/footer') %>
+  <%- include('./includes/script-links') %>
+  <script>
+    const convertTimeToDateObj = (time) => {
+      const date = $(".date").val()
+      if (date && time && time !== '') {
+        const dateObj = new Date(date)
+        const hours = time.split(":")[0]
+        const minutes = time.split(":")[1]
+        debugger
+        dateObj.setHours(hours)
+        dateObj.setMinutes(minutes)
+        return dateObj
+      } else {
+        return ''
+      }
+    }
+    const getPrayerData = (elem) => {
+      const begining = convertTimeToDateObj($(elem).find('.beginning').val())
+      const ending = convertTimeToDateObj($(elem).find('.ending').val())
+      const azan = convertTimeToDateObj($(elem).find('.azan').val())
+      const jamaat = convertTimeToDateObj($(elem).find('.jamaat').val())
+      return {
+        begining,
+        ending,
+        azan,
+        jamaat
+      }
+    }
+    let submitUrl = `/api/prayertime/new`
+    $(".prayer-time-form").submit(async function(e) {
+      e.preventDefault()
+      try {
+        const id = $("#prayer-id").val()
+        const fajr = getPrayerData(".fajr-time")
+        const zohr = getPrayerData(".zohr-time")
+        const asr = getPrayerData(".asr-time")
+        const maghrib = getPrayerData(".maghrib-time")
+        const esha = getPrayerData(".esha-time")
+        const date = new Date($(".date").val())
+        const dawn = convertTimeToDateObj($(".dawn").val())
+        const sehriEnd = convertTimeToDateObj($(".sehri-end").val())
+        const sunRise = convertTimeToDateObj($(".sun-rise").val())
+        const zawwal = convertTimeToDateObj($(".zawal").val())
+        const formData = {
+          id,
+          fajr,
+          zohr,
+          asr,
+          maghrib,
+          esha,
+          date,
+          sehriEnd,
+          sunRise,
+          zawwal,
+          dawn
+        }
+        console.log("formData: ", formData)
+        const formReq = await fetch(submitUrl, {
+          method: 'POST',
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData)
+        })
+        const formJson = await formReq.json()
+        if (formJson.error) {
+          alert(formJson.error.message)
+        } else {
+          // setTimeout(() => {
+          //     window.location.reload()
+          // }, 2000);
+          alert(formJson.message)
+        }
+        console.log('formJson', formJson)
+      } catch (error) {
+        alert(error.message)
+      }
+    })
+  </script>
+  <script>
+    const formatTime = (d) => {
+      let date = new Date(d)
+      let hours = date.getHours() < 10 ? `0${date.getHours()}` : date.getHours()
+      let minutes = date.getMinutes() < 10 ? `0${date.getMinutes()}` : date.getMinutes()
+      return `${hours}:${minutes}`
+    }
+    const formatDate = (d) => {
+      let date = new Date(d)
+      let dateString = date.getDate() < 10 ? `0${date.getDate()}` : date.getDate()
+      let monthString = (date.getMonth() + 1) < 10 ? `0${(date.getMonth() + 1)}` : (date.getMonth() + 1)
+      let yearString = date.getFullYear()
+      return `${yearString}-${monthString}-${dateString}`
+    }
+    const setPrayerData = (elem, obj) => {
+      const begining = $(elem).find('.beginning').val(formatTime(obj.begining))
+      const ending = $(elem).find('.ending').val(formatTime(obj.ending))
+      const azan = $(elem).find('.azan').val(formatTime(obj.azan))
+      const jamaat = $(elem).find('.jamaat').val(formatTime(obj.jamaat))
+      console.log(obj, begining, ending, azan, jamaat)
+    }
+    $("#search-form").submit(async function(e) {
+      e.preventDefault()
+      let date = $(this).find('input').val()
+      const formReq = await fetch('/api/prayertime/fetchbydate', {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          date
+        })
+      })
+      const formRes = await formReq.json()
+      console.log('formRes', formRes)
+      $("#prayer-id").val(formRes.prayer._id)
+      console.log('formRes.fajr.begining', formatTime(formRes.prayer.fajr.begining))
+      setPrayerData('.fajr-time', formRes.prayer.fajr)
+      setPrayerData('.zohr-time', formRes.prayer.zohr)
+      setPrayerData('.asr-time', formRes.prayer.asr)
+      setPrayerData('.maghrib-time', formRes.prayer.maghrib)
+      setPrayerData('.esha-time', formRes.prayer.esha)
+      $('.dawn').val(formatTime(formRes.prayer.dawn))
+      $('.sun-rise').val(formatTime(formRes.prayer.sunRise))
+      $('.zawal').val(formatTime(formRes.prayer.zawwal))
+      // let dateObject = new Date(formRes.prayer.date)
+      debugger
+      $(".date").val(formatDate(formRes.prayer.date))
+      $(".btn-success").html('Update')
+      submitUrl = `/api/prayertime/update`
+
+
+    })
+  </script>
+</body>
+
+</html>

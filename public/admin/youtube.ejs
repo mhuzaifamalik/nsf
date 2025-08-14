@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Dashboard GulamaneAhlebaitLeicester </title>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/images/fav.png" type="image/x-icon">
+   
+    <%- include('./includes/css-links') %>
+</head>
+
+<body>
+    <!-- Edit Video Modal -->
+    <div id="editModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;">
+      <div style="background:#fff;padding:24px;border-radius:8px;max-width:400px;width:100%;position:relative;">
+        <button id="closeEditModal" style="position:absolute;top:8px;right:8px;">&times;</button>
+        <h4>Edit Video</h4>
+        <form id="editVideoForm">
+          <input type="hidden" name="id">
+          <div style="margin-bottom:12px;">
+            <label>Title</label>
+            <input type="text" name="title" required style="width:100%;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label>Link URL</label>
+            <input type="text" name="linkUrl" required style="width:100%;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label>Description</label>
+            <textarea name="description" required style="width:100%;"></textarea>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label>Image</label><br>
+            <img id="editImagePreview" src="" alt="" style="max-width:100px;max-height:60px;margin-bottom:8px;"><br>
+            <input type="file" name="image">
+          </div>
+          <button type="submit" style="background:#1976d2;color:#fff;padding:8px 16px;border:none;border-radius:4px;">Save Changes</button>
+        </form>
+      </div>
+    </div>
+    <main>
+        <div class="dashboard-wrapper">
+              <%- include('./includes/sidebar') %>
+            <%- include('./includes/css-links') %>
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h5 class="theme-h5">title</h5>
+                    <form class="resource-upload-form">
+                        <div class="row g-4">
+                            <div class="col-xl-6 col-12">
+                                <div class="card-inner">
+                                    <div class="row g-4">
+                                        <div class="col-12">
+                                            <div class="input-field">
+                                                <h6 class="card-inner-h6">YouTube Link</h6>
+                                                <input name="linkUrl" type="text" required>
+                                            </div>
+                                            <div class="input-field">
+                                                <h6 class="card-inner-h6">Thumbnail URL</h6>
+                                                <input name="imageUrl" type="text" required>
+                                            </div>
+                                            <div class="input-field">
+                                                <h6 class="card-inner-h6">Title</h6>
+                                                <input name="title" type="text" required>
+                                            </div>
+                                            <div class="input-field">
+                                                <h6 class="card-inner-h6">Description</h6>
+                                                <textarea name="description" required></textarea>
+                                            </div>
+                                            <div class="input-field">
+                                                <h6 class="card-inner-h6">Target Page</h6>
+                                                <select name="targetPage" required>
+                                                    <option value="">Select Target Page</option>
+                                                    <option value="rabi-un-noor-1442">Rabi-un-Noor 1442</option>
+                                                    <option value="rabi-un-noor-1443">Rabi-un-Noor 1443</option>
+                                                    <option value="rabi-un-noor-1444">Rabi-un-Noor 1444</option>
+                                                    <option value="rabi-un-noor-1445">Rabi-un-Noor 1445</option>
+                                                    <option value="eid-ul-fitr">Eid Ul Fitr</option>
+                                                    <option value="eid-ul-adha">Eid Ul Adha</option>
+                                                    <option value="khatme-qadriya">Khatme Qadriya</option>
+                                                  
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-12">
+                                <div class="card-inner">
+                                    <h6 class="card-inner-h6">Add Images</h6>
+                                    <div class="img-upload-wrapper">
+                                        <input type="hidden" name="pdfUrl">
+                                  <input type="file" class="image-upload" id="image-upload-resource"
+                   accept="image/*" multiple>  
+                                        <label for="pdf-upload-resource">
+                                            <img class="thumbnail-placeholder"
+                                                src="/dashboard/images/pdf-thumbnail-icon.png" alt="">
+                                            <p class="theme-p"><span><i
+                                                        class="fa-solid fa-arrow-up-from-bracket"></i></span> Drop your
+                                                files here, or <span>Browse</span></p>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="theme-btn mt-3 ms-auto">Add Resource</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="dashboard-card mt-3">
+                    <h5 class="theme-h5">all videos</h5>
+                    <table class="table dashboard-table resources-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>URL</th>
+                                <th>Image</th>
+                                <th>Description</th>
+                                <th>Target Page</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <!-- Rows will be rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('./includes/footer') %>
+    <%- include('./includes/script-links') %>
+    <script>
+    $(".resource-upload-form").submit((e) => {
+        e.preventDefault();
+        const uploadResource = async () => {
+            try {
+                $(".loader").css("display", "flex");
+                const formElem = $(".resource-upload-form");
+                let formData = {};
+                $(formElem).find("*[name]").each((ind, inpElem) => {
+                    formData[$(inpElem).attr("name")] = $(inpElem).val();
+                });
+                // Handle image upload if file selected
+                const imageInput = $("#image-upload-resource")[0];
+                if (imageInput && imageInput.files.length > 0) {
+                    const imageFile = imageInput.files[0];
+                    const imageFormData = new FormData();
+                    imageFormData.append("image", imageFile);
+                    const imageRes = await fetch('/api/upload-image', {
+                        method: 'POST',
+                        body: imageFormData
+                    });
+                    const imageResData = await imageRes.json();
+                    if (imageRes.status === 200 && imageResData.filename) {
+                        formData.imageUrl = "uploads/resources/" + imageResData.filename;
+                    } else {
+                        alert(imageResData.message || "Image upload failed", "danger");
+                        $(".loader").css("display", "none");
+                        return;
+                    }
+                }
+                // Send resource data
+                const resourceRes = await fetch('/api/youtube', {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData)
+                });
+                if (resourceRes.status == 200) {
+                    alert("Resource has been Added...", "success");
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    const resData = await resourceRes.json();
+                    alert(resData.message || "Resource upload failed", "danger");
+                }
+                $(".loader").css("display", "none");
+            } catch (error) {
+                $(".loader").hide();
+                console.error('Error:', error);
+                alert(error.message, "danger");
+            }
+        };
+        uploadResource();
+    });
+    // Fetch and render all videos
+    async function renderVideos() {
+        try {
+            const res = await fetch('/api/youtube');
+            const videos = await res.json();
+            const tbody = document.querySelector('.resources-table tbody');
+            tbody.innerHTML = '';
+            if (Array.isArray(videos) && videos.length > 0) {
+                videos.forEach(video => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><p>${video.title}</p></td>
+                        <td><a href="${video.linkUrl}" target="_blank">${video.linkUrl}</a></td>
+                        <td><img src="/${video.imageUrl}" alt="" style="max-width:100px;max-height:60px;"></td>
+                        <td>${video.description}</td>
+                        <td>${video.targetPage || ''}</td>
+                        <td>
+                            <button class="edit-btn" data-id="${video._id}">Edit</button>
+                            <button class="delete-btn" data-id="${video._id}">Delete</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+    // Delete video handler
+    document.addEventListener('click', async function(e) {
+        if (e.target.classList.contains('delete-btn')) {
+            const id = e.target.getAttribute('data-id');
+            if (confirm('Are you sure you want to delete this video?')) {
+                try {
+                    const res = await fetch(`/api/youtube/${id}`, { method: 'DELETE' });
+                    if (res.status === 200) {
+                        alert('Video deleted successfully');
+                        renderVideos();
+                    } else {
+                        alert('Failed to delete video');
+                    }
+                } catch (err) {
+                    alert('Error deleting video');
+                }
+            }
+        }
+        // Edit button handler (open modal)
+        if (e.target.classList.contains('edit-btn')) {
+            const id = e.target.getAttribute('data-id');
+            // Fetch video data
+            fetch(`/api/youtube`).then(res => res.json()).then(videos => {
+                const video = videos.find(v => v._id === id);
+                if (video) {
+                    document.getElementById('editModal').style.display = 'flex';
+                    const form = document.getElementById('editVideoForm');
+                    form.id.value = video._id;
+                    form.title.value = video.title;
+                    form.linkUrl.value = video.linkUrl;
+                    form.description.value = video.description;
+                    document.getElementById('editImagePreview').src = '/' + video.imageUrl;
+                }
+            });
+        }
+    // Close modal
+    document.getElementById('closeEditModal').onclick = function() {
+        document.getElementById('editModal').style.display = 'none';
+    };
+    // Edit form submit
+    document.getElementById('editVideoForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const id = form.id.value;
+        const formData = new FormData();
+        formData.append('title', form.title.value);
+        formData.append('linkUrl', form.linkUrl.value);
+        formData.append('description', form.description.value);
+        if (form.image.files[0]) {
+            formData.append('image', form.image.files[0]);
+        }
+        try {
+            const res = await fetch(`/api/youtube/${id}`, {
+                method: 'PUT',
+                body: formData
+            });
+            if (res.status === 200) {
+                alert('Video updated');
+                document.getElementById('editModal').style.display = 'none';
+                renderVideos();
+            } else {
+                alert('Failed to update video');
+            }
+        } catch (err) {
+            alert('Error updating video');
+        }
+    };
+    });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="4">No videos found.</td></tr>';
+            }
+        } catch (err) {
+            console.error('Error loading videos:', err);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', renderVideos);
+    </script>
+</body>
+
+</html>
